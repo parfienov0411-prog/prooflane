@@ -23,6 +23,7 @@ Independent contributors (human or AI) often prepare changes against different v
 - **Scope selection:** select unclaimed work only where inventory is explicitly complete; exclude installed, active and held IDs.
 - **Exact evidence lookup:** match a complete declared input identity, rehash pinned input and artifact files, and expose stale, ambiguous, negative and failed review states. Shared fixture startups are only planning candidates under an exact reset declaration.
 - **Incremental impact:** compute reverse dependency closure across before/after catalogs, identify affected jobs, and reuse immutable JSON values through a bounded in-memory cache keyed by the same exact evidence identity.
+- **Paired stage timings:** record actual repeated samples with exact workload, source, environment, suite and output identities; reject non-comparable pairs.
 
 ## Quick start
 
@@ -36,6 +37,7 @@ python -m prooflane --help
 python -m examples.ci_integration
 python -m examples.evidence_reuse
 python -m examples.incremental
+python -m examples.benchmarks
 ```
 
 The general generated demo groups 1,000 distinct synthetic jobs into one compatible component bundle, verifies the component bytes, reports a dependency conflict in one release order, and selects eligible work. This is a functional example, not a measured production speedup or adoption claim.
@@ -56,12 +58,15 @@ The published JSON Schemas live in [`schemas/`](schemas/). They help external to
 | `evidence identity.json records.json --root checkout` | Exact identity and evidence records | Read-only reuse candidate or reason it is invalid |
 | `fixtures jobs.json` | Per-ID fixture jobs and reset declarations | Possible shared startup groups |
 | `impact before.json after.json jobs.json --root checkout` | Before/after catalogs, jobs, optional current bytes | Affected and unchanged job IDs |
+| `benchmark before.json after.json` | Two stage timing records | Comparable p50/p95 summaries or mismatch reasons |
 
 Prefix each command with `python -m prooflane`.
 
 See [exact evidence reuse](docs/evidence-reuse.md) for the contract and a runnable synthetic example. A matching record never suppresses a test or authenticates a reviewer.
 
 See [incremental impact and cache](docs/incremental.md) for read-only invalidation and bounded in-memory result reuse.
+
+See [benchmark evidence](docs/benchmarks.md) for comparable stage measurements and the raw synthetic CI artifact.
 
 ### Component catalog (schema 1)
 
