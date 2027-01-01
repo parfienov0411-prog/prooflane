@@ -58,6 +58,27 @@ def normalize_record(value: Any) -> dict:
             "artifacts": {path: sha for path, sha in sorted(artifacts.values())}}
 
 
+def check_input_pins(identity: dict, root: Path) -> dict[str, str]:
+    """Rehash every declared input twice; metadata alone never validates a pin."""
+    pins = normalize_identity(identity)["input_pins"]
+    checks = {}
+    for path, sha in pins.items():
+        try:
+            observed = read_pin(root, path)
+            checks[path] = "MATCH" if observed == sha else "MISSING" if observed is None else "MISMATCH"
+        except (OSError, ValueError):
+            checks[path] = "UNREADABLE_OR_UNSTABLE"
+    for path, sha in pins.items():
+        if checks[path] != "MATCH":
+            continue
+        try:
+            if read_pin(root, path) != sha:
+                checks[path] = "MISMATCH"
+        except (OSError, ValueError):
+            checks[path] = "UNREADABLE_OR_UNSTABLE"
+    return checks
+
+
 def match_evidence(candidate: dict, records: list[dict], root: Path) -> dict:
     """Return a conservative lookup result; no tests are suppressed."""
     target = normalize_identity(candidate)
@@ -68,21 +89,7 @@ def match_evidence(candidate: dict, records: list[dict], root: Path) -> dict:
     exact = [row for row in normalized if canonical_sha(row["identity"]) == target_sha]
     stale = [row["id"] for row in normalized if row["identity"]["scope_ids"] == target["scope_ids"]
              and canonical_sha(row["identity"]) != target_sha]
-    status, record_id, artifacts, inputs = "MISSING", None, {}, {}
-    for path, sha in target["input_pins"].items():
-        try:
-            observed = read_pin(root, path)
-            inputs[path] = "MATCH" if observed == sha else "MISSING" if observed is None else "MISMATCH"
-        except (OSError, ValueError):
-            inputs[path] = "UNREADABLE_OR_UNSTABLE"
-    for path, sha in target["input_pins"].items():
-        if inputs[path] != "MATCH":
-            continue
-        try:
-            if read_pin(root, path) != sha:
-                inputs[path] = "MISMATCH"
-        except (OSError, ValueError):
-            inputs[path] = "UNREADABLE_OR_UNSTABLE"
+    status, record_id, artifacts, inputs = "MISSING", None, {}, check_input_pins(target, root)
     if any(row["verdict"] in NEGATIVE for row in exact):
         status = "BLOCKED_BY_NEGATIVE"
     elif any(value != "MATCH" for value in inputs.values()):
