@@ -21,6 +21,7 @@ jobs:
       - run: python -m examples.ci_integration > prooflane-evidence.json
       - run: python -m examples.evidence_reuse > prooflane-evidence-reuse.json
       - run: python -m examples.math_core > prooflane-math-example.json
+      - run: python -m examples.lesson_compiler > prooflane-lesson-example.json
       - uses: actions/upload-artifact@v4
         with:
           name: prooflane-evidence-${{ matrix.os }}-${{ matrix.python }}
@@ -28,3 +29,4 @@ jobs:
             prooflane-evidence.json
             prooflane-evidence-reuse.json
             prooflane-math-example.json
+            prooflane-lesson-example.json
