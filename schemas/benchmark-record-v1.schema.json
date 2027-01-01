@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/parfienov0411-prog/prooflane/blob/main/schemas/benchmark-record-v1.schema.json",
+  "title": "Prooflane benchmark record v1",
+  "type": "object",
+  "required": ["schema_version", "stage", "category", "workload_sha", "source_sha", "environment_sha", "suite_sha", "output_sha", "candidate_sha", "samples_ms"],
+  "properties": {
+    "schema_version": {"const": 1}, "stage": {"$ref": "#/$defs/id"},
+    "category": {"enum": ["cold", "warm"]},
+    "workload_sha": {"$ref": "#/$defs/sha"}, "source_sha": {"$ref": "#/$defs/sha"},
+    "environment_sha": {"$ref": "#/$defs/sha"}, "suite_sha": {"$ref": "#/$defs/sha"},
+    "output_sha": {"$ref": "#/$defs/sha"}, "candidate_sha": {"$ref": "#/$defs/sha"},
+    "samples_ms": {"type": "array", "minItems": 3, "items": {"type": "number", "minimum": 0}}
+  }, "additionalProperties": false,
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/+-]{0,159}$"},
+    "sha": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  }
+}
