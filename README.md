@@ -21,6 +21,7 @@ Independent contributors (human or AI) often prepare changes against different v
 - **Release preflight:** compare actual file bytes against a manifest before or after a release. A separate declared review must name the exact normalized manifest fingerprint.
 - **Work-cycle evidence:** interpret explicit START, HEARTBEAT and END events, reject malformed or future events, and label stale activity as unknown rather than idle.
 - **Scope selection:** select unclaimed work only where inventory is explicitly complete; exclude installed, active and held IDs.
+- **Storage audit:** rank explicitly scoped local files, report exact duplicate candidates and hardlink accounting, and compare caller-declared closed SQLite snapshots without modifying or deleting them.
 
 ## Quick start
 
@@ -32,6 +33,7 @@ python -m examples.education
 python -m unittest discover -s tests -v
 python -m prooflane --help
 python -m examples.ci_integration
+python -m examples.storage
 ```
 
 The general generated demo groups 1,000 distinct synthetic jobs into one compatible component bundle, verifies the component bytes, reports a dependency conflict in one release order, and selects eligible work. This is a functional example, not a measured production speedup or adoption claim.
@@ -49,6 +51,8 @@ The published JSON Schemas live in [`schemas/`](schemas/). They help external to
 | `preflight release-a.json --root checkout --phase before --gate review.json` | Manifest, local files, optional review declaration | Exact byte matches, declared gate match |
 | `work events.json --now 2027-01-01T10:10:00Z` | Explicit work-cycle event records | Reported activity and stale/unknown state |
 | `scope plan.json inventory.json` | Group-to-ID map and complete inventory | Eligible, installed, active, held and unknown IDs |
+| `storage scope.json --root checkout` | Explicit file paths and optional protected/active labels | Sizes, duplicate candidates and unsupported metadata |
+| `snapshots pair.json --root checkout` | Two closed SQLite paths and exact hashes | Schema, integrity and row-preservation findings |
 
 Prefix each command with `python -m prooflane`.
 
