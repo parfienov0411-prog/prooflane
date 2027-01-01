@@ -21,6 +21,7 @@ Independent contributors (human or AI) often prepare changes against different v
 - **Release preflight:** compare actual file bytes against a manifest before or after a release. A separate declared review must name the exact normalized manifest fingerprint.
 - **Work-cycle evidence:** interpret explicit START, HEARTBEAT and END events, reject malformed or future events, and label stale activity as unknown rather than idle.
 - **Scope selection:** select unclaimed work only where inventory is explicitly complete; exclude installed, active and held IDs.
+- **Asset map:** read explicit HTML entrypoints, local CSS/JS references, exact byte pins and observed script order; label lexical JavaScript imports as unverified.
 
 ## Quick start
 
@@ -49,6 +50,7 @@ The published JSON Schemas live in [`schemas/`](schemas/). They help external to
 | `preflight release-a.json --root checkout --phase before --gate review.json` | Manifest, local files, optional review declaration | Exact byte matches, declared gate match |
 | `work events.json --now 2027-01-01T10:10:00Z` | Explicit work-cycle event records | Reported activity and stale/unknown state |
 | `scope plan.json inventory.json` | Group-to-ID map and complete inventory | Eligible, installed, active, held and unknown IDs |
+| `assets entrypoints.json --root checkout` | Explicit public HTML entrypoints | Local asset references, missing files, duplicate references and byte-derived version status |
 
 Prefix each command with `python -m prooflane`.
 
