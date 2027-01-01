@@ -17,6 +17,7 @@ A shared feature should be developed once, applied to all compatible work, revie
 Independent contributors (human or AI) often prepare changes against different versions of the same files. Repeating work on unchanged inputs wastes time; treating a proposed change as a deployed result is equally misleading. Prooflane provides a portable, read-only planning and evidence layer you can use with your own workflow.
 
 - **Component compiler:** resolve transitive dependencies, group jobs by a deterministic bundle fingerprint, and verify declared files once per distinct path per pass. Each job keeps its own identity.
+- **Component discovery:** find declared capabilities, interfaces, supported inputs, test references and exact dependency closures; index local Python declarations without uploading source.
 - **Release compatibility:** compare both application orders using declared before/after hashes and unchanged dependencies. Shared writes, changed pins and file/directory conflicts become visible.
 - **Release preflight:** compare actual file bytes against a manifest before or after a release. A separate declared review must name the exact normalized manifest fingerprint.
 - **Work-cycle evidence:** interpret explicit START, HEARTBEAT and END events, reject malformed or future events, and label stale activity as unknown rather than idle.
@@ -45,6 +46,8 @@ The published JSON Schemas live in [`schemas/`](schemas/). They help external to
 | Command | Input | Result |
 | --- | --- | --- |
 | `compile catalog.json jobs.json --root checkout` | Component DAG, recipes, job specifications | Bundles, job fingerprints, pin status |
+| `discover catalog.json query.json --root checkout` | Declared capability query and optional local bytes | Candidate declarations, closure and pin status |
+| `symbols paths.json --root checkout` | Explicit list of local Python paths | AST symbol names, kinds and line references |
 | `compare release-a.json release-b.json` | Two release manifests | Compatibility in both directions |
 | `preflight release-a.json --root checkout --phase before --gate review.json` | Manifest, local files, optional review declaration | Exact byte matches, declared gate match |
 | `work events.json --now 2027-01-01T10:10:00Z` | Explicit work-cycle event records | Reported activity and stale/unknown state |
