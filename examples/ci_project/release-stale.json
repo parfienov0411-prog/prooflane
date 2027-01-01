@@ -1,0 +1,17 @@
+{
+  "author": "builder-b",
+  "dependencies": {
+    "renderer.txt": "8d5857999e0e142920d451381bfe706d1ea87725dc0b422176527ac9c7bd7905"
+  },
+  "files": {
+    "notes.txt": {
+      "after": "0b113fa13e110fe7b7c8bf9dbbac2db34cdb75731c7aeed0c3a0bccf952ebfb1",
+      "before": null
+    }
+  },
+  "ids": [
+    "page-2"
+  ],
+  "schema_version": 1,
+  "task_id": "release-stale"
+}

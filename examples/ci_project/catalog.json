@@ -1,0 +1,25 @@
+{
+  "components": [
+    {
+      "id": "core",
+      "pins": {
+        "core.txt": "8baa1eddb90744943086a626b2fc02697116cb3d88c0fe7fc13093f2714b5a35"
+      }
+    },
+    {
+      "depends_on": [
+        "core"
+      ],
+      "id": "renderer",
+      "pins": {
+        "renderer.txt": "8d5857999e0e142920d451381bfe706d1ea87725dc0b422176527ac9c7bd7905"
+      }
+    }
+  ],
+  "recipes": {
+    "render": [
+      "renderer"
+    ]
+  },
+  "schema_version": 1
+}
