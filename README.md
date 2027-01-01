@@ -2,6 +2,14 @@
 
 A small, dependency-free Python toolkit for coordinating shared software delivery. Plan reusable component bundles, check release compatibility using exact file hashes, and distinguish reported agent activity from unknown state.
 
+## One capability, many applications
+
+Prooflane grew from the engineering challenge of coordinating an interactive mathematics learning platform. The long-term product vision is an international tutoring service with personalized lessons, visual mathematics and game-inspired learning activities. This public project focuses on the reusable delivery infrastructure behind that ambition, not the private educational application.
+
+A shared feature should be developed once, applied to all compatible work, reviewed against its actual dependencies, and counted as delivered only when verified. The same problem appears in many open-source and multi-contributor projects.
+
+**Explore the reproducible [education workflow](docs/education-workflow.md)**: 1,200 generated activities across three mathematical families, three component bundles, ten observed pin reads over five unique files, and a shared presentation change verified before and after. The [roadmap](ROADMAP.md) and [contribution guide](CONTRIBUTING.md) explain what we intend to develop in public.
+
 ## Why
 
 Independent contributors (human or AI) often prepare changes against different versions of the same files. Repeating work on unchanged inputs wastes time; treating a proposed change as a deployed result is equally misleading. Prooflane provides a portable, read-only planning and evidence layer you can use with your own workflow.
@@ -18,11 +26,12 @@ Python 3.10+; no runtime dependencies. From a checkout:
 
 ```sh
 python -m examples.demo
+python -m examples.education
 python -m unittest discover -s tests -v
 python -m prooflane --help
 ```
 
-The generated demo groups 1,000 distinct synthetic jobs into one compatible component bundle, verifies the component bytes, reports a dependency conflict in one release order, and selects eligible work. This is a functional example, not a measured production speedup or adoption claim.
+The general generated demo groups 1,000 distinct synthetic jobs into one compatible component bundle, verifies the component bytes, reports a dependency conflict in one release order, and selects eligible work. This is a functional example, not a measured production speedup or adoption claim.
 
 Optionally install the checkout with `python -m pip install .`.
 
