@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .core import Catalog, compare_manifests, preflight
+from .assets import map_assets
 from .contracts import generate_boundaries
 from .benchmark import compare_benchmarks
 from .evidence import match_evidence, plan_fixtures
@@ -42,6 +43,8 @@ def main(argv=None):
     p.add_argument("--stale-minutes", type=int, default=20)
     p = sub.add_parser("scope", help="select unclaimed IDs where inventory is complete")
     p.add_argument("plan"); p.add_argument("inventory")
+    p = sub.add_parser("assets", help="map local public web asset references")
+    p.add_argument("entrypoints"); p.add_argument("--root", type=Path, required=True)
     p = sub.add_parser("boundaries", help="generate exact numeric contract projections")
     p.add_argument("contract")
     p = sub.add_parser("evidence", help="find exact, read-only evidence candidates")
@@ -67,6 +70,7 @@ def main(argv=None):
         elif a.command == "compare": result = compare_manifests(_read(a.first), _read(a.second))
         elif a.command == "preflight": result = preflight(a.root, _read(a.manifest), a.phase, _read(a.gate) if a.gate else None)
         elif a.command == "work": result = work_status(_read(a.events), a.now, a.stale_minutes)
+        elif a.command == "assets": result = map_assets(a.root, _read(a.entrypoints))
         elif a.command == "boundaries": result = generate_boundaries(_read(a.contract))
         elif a.command == "evidence": result = match_evidence(_read(a.identity), _read(a.records), a.root)
         elif a.command == "fixtures": result = plan_fixtures(_read(a.jobs))

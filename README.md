@@ -31,6 +31,7 @@ Independent contributors (human or AI) often prepare changes against different v
 - **Numeric contract fixtures:** generate deterministic integer and rational boundary/negative cases from explicit ranges, inclusivity, exclusions and units; keep each case's input fingerprint.
 - **Paired stage timings:** record actual repeated samples with exact workload, source, environment, suite and output identities; reject non-comparable pairs.
 - **Storage audit:** rank explicitly scoped local files, report exact duplicate candidates and hardlink accounting, and compare caller-declared closed SQLite snapshots without modifying or deleting them.
+- **Asset map:** read explicit HTML entrypoints, local CSS/JS references, exact byte pins and observed script order; label lexical JavaScript imports as unverified.
 
 ## Quick start
 
@@ -74,6 +75,7 @@ The published JSON Schemas live in [`schemas/`](schemas/). They help external to
 | `benchmark before.json after.json` | Two stage timing records | Comparable p50/p95 summaries or mismatch reasons |
 | `storage scope.json --root checkout` | Explicit file paths and optional protected/active labels | Sizes, duplicate candidates and unsupported metadata |
 | `snapshots pair.json --root checkout` | Two closed SQLite paths and exact hashes | Schema, integrity and row-preservation findings |
+| `assets entrypoints.json --root checkout` | Explicit public HTML entrypoints | Local asset references, missing files, duplicate references and byte-derived version status |
 
 Prefix each command with `python -m prooflane`.
 
