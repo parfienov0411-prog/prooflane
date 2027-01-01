@@ -1,0 +1,10 @@
+[
+  {
+    "id": "page-1",
+    "recipe": "render"
+  },
+  {
+    "id": "page-2",
+    "recipe": "render"
+  }
+]

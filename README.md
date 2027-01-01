@@ -8,6 +8,8 @@ Prooflane grew from the engineering challenge of coordinating an interactive mat
 
 A shared feature should be developed once, applied to all compatible work, reviewed against its actual dependencies, and counted as delivered only when verified. The same problem appears in many open-source and multi-contributor projects.
 
+**New in 0.2:** [Versioned input schemas and a runnable CI integration](docs/ci-integration.md) show how another project can use exact hashes, compare two updates, and reject a stale dependency. The example uses only generated public fixture data.
+
 **Explore the reproducible [education workflow](docs/education-workflow.md)**: 1,200 generated activities across three mathematical families, three component bundles, ten observed pin reads over five unique files, and a shared presentation change verified before and after. The [roadmap](ROADMAP.md) and [contribution guide](CONTRIBUTING.md) explain what we intend to develop in public.
 
 ## Why
@@ -29,11 +31,14 @@ python -m examples.demo
 python -m examples.education
 python -m unittest discover -s tests -v
 python -m prooflane --help
+python -m examples.ci_integration
 ```
 
 The general generated demo groups 1,000 distinct synthetic jobs into one compatible component bundle, verifies the component bytes, reports a dependency conflict in one release order, and selects eligible work. This is a functional example, not a measured production speedup or adoption claim.
 
 Optionally install the checkout with `python -m pip install .`.
+
+The published JSON Schemas live in [`schemas/`](schemas/). They help external tooling validate the shape of catalog, jobs, release manifests and work events. Prooflane's runtime checks remain authoritative for cross-field rules, graph cycles, safe paths and exact local bytes. `jsonschema` is optional and used by schema tests in CI; the library itself has no runtime dependencies.
 
 ## Commands
 

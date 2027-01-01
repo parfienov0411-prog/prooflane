@@ -11,9 +11,9 @@ Prooflane is an early, standalone open-source toolkit. The following are planned
 
 ## 0.2 — make it easier for real projects to adopt
 
-- [ ] Versioned JSON Schemas and validated example fixtures.
-- [ ] GitHub Actions example that consumes actual change manifests and exports machine-readable evidence.
-- [ ] Document a minimal integration without exposing private project files or credentials.
+- [x] Versioned input JSON Schemas and validated synthetic fixtures.
+- [x] GitHub Actions example that consumes exact change manifests and exports machine-readable synthetic evidence.
+- [x] Document a minimal read-only integration without private project files or credentials.
 - [ ] Reproducible benchmarks separating planning overhead, file hashing and execution.
 - [ ] External maintainer feedback and independent issue reproductions.
 
