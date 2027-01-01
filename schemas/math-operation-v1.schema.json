@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/parfienov0411-prog/prooflane/blob/main/schemas/math-operation-v1.schema.json",
+  "title": "Prooflane Math operation v1",
+  "type": "object",
+  "required": ["schema_version", "operation", "args"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "operation": {"enum": ["fraction.add", "fraction.subtract", "fraction.multiply", "fraction.divide", "quantity.add", "proportion.solve", "linear.solve", "linear.system2", "statistics.mean", "statistics.median"]},
+    "args": {"type": "object"},
+    "unit": {"type": "string"},
+    "units": {"type": "object", "required": ["x", "y"], "properties": {"x": {"type": "string"}, "y": {"type": "string"}}, "additionalProperties": false}
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {"if": {"properties": {"operation": {"pattern": "^fraction\\."}}}, "then": {"properties": {"args": {"$ref": "#/$defs/pair"}}, "not": {"anyOf": [{"required": ["unit"]}, {"required": ["units"]}]}}},
+    {"if": {"properties": {"operation": {"const": "quantity.add"}}}, "then": {"properties": {"args": {"type": "object", "required": ["left", "right"], "properties": {"left": {"$ref": "#/$defs/quantity"}, "right": {"$ref": "#/$defs/quantity"}}, "additionalProperties": false}}, "not": {"anyOf": [{"required": ["unit"]}, {"required": ["units"]}]}}},
+    {"if": {"properties": {"operation": {"const": "proportion.solve"}}}, "then": {"properties": {"args": {"type": "object", "required": ["a", "b", "d"], "properties": {"a": {"$ref": "#/$defs/rational"}, "b": {"$ref": "#/$defs/rational"}, "d": {"$ref": "#/$defs/rational"}}, "additionalProperties": false}}, "not": {"required": ["units"]}}},
+    {"if": {"properties": {"operation": {"const": "linear.solve"}}}, "then": {"properties": {"args": {"type": "object", "required": ["a", "b", "c"], "properties": {"a": {"$ref": "#/$defs/rational"}, "b": {"$ref": "#/$defs/rational"}, "c": {"$ref": "#/$defs/rational"}}, "additionalProperties": false}}, "not": {"required": ["units"]}}},
+    {"if": {"properties": {"operation": {"const": "linear.system2"}}}, "then": {"properties": {"args": {"type": "object", "required": ["a11", "a12", "b1", "a21", "a22", "b2"], "properties": {"a11": {"$ref": "#/$defs/rational"}, "a12": {"$ref": "#/$defs/rational"}, "b1": {"$ref": "#/$defs/rational"}, "a21": {"$ref": "#/$defs/rational"}, "a22": {"$ref": "#/$defs/rational"}, "b2": {"$ref": "#/$defs/rational"}}, "additionalProperties": false}}, "not": {"required": ["unit"]}}},
+    {"if": {"properties": {"operation": {"enum": ["statistics.mean", "statistics.median"]}}}, "then": {"properties": {"args": {"type": "object", "required": ["values"], "properties": {"values": {"type": "array", "minItems": 1, "maxItems": 1000, "items": {"$ref": "#/$defs/rational"}}}, "additionalProperties": false}}, "not": {"required": ["units"]}}}
+  ],
+  "$defs": {
+    "rational": {"oneOf": [{"type": "integer"}, {"type": "string", "pattern": "^[+-]?[0-9]+(/[0-9]+|\\.[0-9]+)?$"}, {"type": "object", "required": ["numerator", "denominator"], "properties": {"numerator": {"type": "integer"}, "denominator": {"type": "integer"}}, "additionalProperties": false}]},
+    "pair": {"type": "object", "required": ["left", "right"], "properties": {"left": {"$ref": "#/$defs/rational"}, "right": {"$ref": "#/$defs/rational"}}, "additionalProperties": false},
+    "quantity": {"type": "object", "required": ["value", "unit"], "properties": {"value": {"$ref": "#/$defs/rational"}, "unit": {"type": "string"}}, "additionalProperties": false}
+  }
+}

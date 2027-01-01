@@ -10,6 +10,8 @@ A shared feature should be developed once, applied to all compatible work, revie
 
 **Explore the reproducible [education workflow](docs/education-workflow.md)**: 1,200 generated activities across three mathematical families, three component bundles, ten observed pin reads over five unique files, and a shared presentation change verified before and after. The [roadmap](ROADMAP.md) and [contribution guide](CONTRIBUTING.md) explain what we intend to develop in public.
 
+**Optional mathematics toolkit:** [`prooflane.math`](docs/math-core.md) provides original exact-rational operations, linear equations and systems, proportions, quantities and basic statistics. It uses only Python's standard library and has no course content or application dependency.
+
 ## Why
 
 Independent contributors (human or AI) often prepare changes against different versions of the same files. Repeating work on unchanged inputs wastes time; treating a proposed change as a deployed result is equally misleading. Prooflane provides a portable, read-only planning and evidence layer you can use with your own workflow.
@@ -27,6 +29,7 @@ Python 3.10+; no runtime dependencies. From a checkout:
 ```sh
 python -m examples.demo
 python -m examples.education
+python -m examples.math_core
 python -m unittest discover -s tests -v
 python -m prooflane --help
 ```
