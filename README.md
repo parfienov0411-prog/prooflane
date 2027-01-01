@@ -12,6 +12,8 @@ A shared feature should be developed once, applied to all compatible work, revie
 
 **Optional mathematics toolkit:** [`prooflane.math`](docs/math-core.md) provides original exact-rational operations, linear equations and systems, proportions, quantities and basic statistics. It uses only Python's standard library and has no course content or application dependency.
 
+**Optional lesson starter:** [`prooflane.lesson`](docs/lesson-sdk.md) compiles authored synthetic recipes against the existing component catalog and exposes a small inspect, answer, retry and undo/redo contract with a text renderer example.
+
 ## Why
 
 Independent contributors (human or AI) often prepare changes against different versions of the same files. Repeating work on unchanged inputs wastes time; treating a proposed change as a deployed result is equally misleading. Prooflane provides a portable, read-only planning and evidence layer you can use with your own workflow.
@@ -30,6 +32,7 @@ Python 3.10+; no runtime dependencies. From a checkout:
 python -m examples.demo
 python -m examples.education
 python -m examples.math_core
+python -m examples.lesson_compiler
 python -m unittest discover -s tests -v
 python -m prooflane --help
 ```
