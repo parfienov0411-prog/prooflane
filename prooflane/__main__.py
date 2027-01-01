@@ -11,6 +11,7 @@ from .benchmark import compare_benchmarks
 from .evidence import match_evidence, plan_fixtures
 from .incremental import plan_impact
 from .discovery import discover, symbol_index
+from .storage import audit_files, compare_sqlite_snapshots
 from .work import select_scope, work_status
 
 
@@ -56,6 +57,10 @@ def main(argv=None):
     p.add_argument("paths"); p.add_argument("--root", type=Path, required=True)
     p = sub.add_parser("benchmark", help="compare equivalent stage timing records")
     p.add_argument("before"); p.add_argument("after")
+    p = sub.add_parser("storage", help="audit explicitly scoped local files without changes")
+    p.add_argument("scope"); p.add_argument("--root", type=Path, required=True)
+    p = sub.add_parser("snapshots", help="compare caller-declared closed SQLite snapshots")
+    p.add_argument("pair"); p.add_argument("--root", type=Path, required=True)
     a = parser.parse_args(argv)
     try:
         if a.command == "compile": result = Catalog(_read(a.catalog)).compile(_read(a.jobs), a.root)
@@ -70,6 +75,13 @@ def main(argv=None):
         elif a.command == "discover": result = discover(_read(a.catalog), _read(a.query), a.root)
         elif a.command == "symbols": result = symbol_index(a.root, _read(a.paths))
         elif a.command == "benchmark": result = compare_benchmarks(_read(a.before), _read(a.after))
+        elif a.command == "storage":
+            scope = _read(a.scope)
+            result = audit_files(a.root, scope["paths"], scope.get("protected"), scope.get("active"))
+        elif a.command == "snapshots":
+            pair = _read(a.pair)
+            result = compare_sqlite_snapshots(a.root, pair["baseline"], pair["candidate"],
+                                              pair["baseline_sha"], pair["candidate_sha"])
         else: result = select_scope(_read(a.plan), _read(a.inventory))
         print(json.dumps(result, indent=2, ensure_ascii=True))
         if a.command == "preflight" and (not result["bytes_match"] or (a.gate and not result["declared_gate_matches"])):

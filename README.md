@@ -30,6 +30,7 @@ Independent contributors (human or AI) often prepare changes against different v
 - **Incremental impact:** compute reverse dependency closure across before/after catalogs, identify affected jobs, and reuse immutable JSON values through a bounded in-memory cache keyed by the same exact evidence identity.
 - **Numeric contract fixtures:** generate deterministic integer and rational boundary/negative cases from explicit ranges, inclusivity, exclusions and units; keep each case's input fingerprint.
 - **Paired stage timings:** record actual repeated samples with exact workload, source, environment, suite and output identities; reject non-comparable pairs.
+- **Storage audit:** rank explicitly scoped local files, report exact duplicate candidates and hardlink accounting, and compare caller-declared closed SQLite snapshots without modifying or deleting them.
 
 ## Quick start
 
@@ -46,6 +47,7 @@ python -m examples.ci_integration
 python -m examples.evidence_reuse
 python -m examples.incremental
 python -m examples.benchmarks
+python -m examples.storage
 ```
 
 The general generated demo groups 1,000 distinct synthetic jobs into one compatible component bundle, verifies the component bytes, reports a dependency conflict in one release order, and selects eligible work. This is a functional example, not a measured production speedup or adoption claim.
@@ -70,6 +72,8 @@ The published JSON Schemas live in [`schemas/`](schemas/). They help external to
 | `impact before.json after.json jobs.json --root checkout` | Before/after catalogs, jobs, optional current bytes | Affected and unchanged job IDs |
 | `boundaries contract.json` | Explicit numeric field contracts | Valid and invalid boundary cases with exact fingerprints |
 | `benchmark before.json after.json` | Two stage timing records | Comparable p50/p95 summaries or mismatch reasons |
+| `storage scope.json --root checkout` | Explicit file paths and optional protected/active labels | Sizes, duplicate candidates and unsupported metadata |
+| `snapshots pair.json --root checkout` | Two closed SQLite paths and exact hashes | Schema, integrity and row-preservation findings |
 
 Prefix each command with `python -m prooflane`.
 

@@ -24,6 +24,7 @@ jobs:
       - run: python -m examples.lesson_compiler > prooflane-lesson-example.json
       - run: python -m examples.incremental > prooflane-incremental.json
       - run: python -m examples.benchmarks > prooflane-benchmarks.json
+      - run: python -m examples.storage > prooflane-storage.json
       - uses: actions/upload-artifact@v4
         with:
           name: prooflane-evidence-${{ matrix.os }}-${{ matrix.python }}
@@ -34,3 +35,4 @@ jobs:
             prooflane-lesson-example.json
             prooflane-incremental.json
             prooflane-benchmarks.json
+            prooflane-storage.json
