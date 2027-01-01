@@ -28,6 +28,7 @@ Independent contributors (human or AI) often prepare changes against different v
 - **Scope selection:** select unclaimed work only where inventory is explicitly complete; exclude installed, active and held IDs.
 - **Exact evidence lookup:** match a complete declared input identity, rehash pinned input and artifact files, and expose stale, ambiguous, negative and failed review states. Shared fixture startups are only planning candidates under an exact reset declaration.
 - **Incremental impact:** compute reverse dependency closure across before/after catalogs, identify affected jobs, and reuse immutable JSON values through a bounded in-memory cache keyed by the same exact evidence identity.
+- **Numeric contract fixtures:** generate deterministic integer and rational boundary/negative cases from explicit ranges, inclusivity, exclusions and units; keep each case's input fingerprint.
 
 ## Quick start
 
@@ -65,12 +66,14 @@ The published JSON Schemas live in [`schemas/`](schemas/). They help external to
 | `evidence identity.json records.json --root checkout` | Exact identity and evidence records | Read-only reuse candidate or reason it is invalid |
 | `fixtures jobs.json` | Per-ID fixture jobs and reset declarations | Possible shared startup groups |
 | `impact before.json after.json jobs.json --root checkout` | Before/after catalogs, jobs, optional current bytes | Affected and unchanged job IDs |
+| `boundaries contract.json` | Explicit numeric field contracts | Valid and invalid boundary cases with exact fingerprints |
 
 Prefix each command with `python -m prooflane`.
 
 See [exact evidence reuse](docs/evidence-reuse.md) for the contract and a runnable synthetic example. A matching record never suppresses a test or authenticates a reviewer.
 
 See [incremental impact and cache](docs/incremental.md) for read-only invalidation and bounded in-memory result reuse.
+See [numeric boundary fixtures](docs/numeric-contracts.md) for exact arithmetic, fixture planning and the limits of projected cases.
 
 ### Component catalog (schema 1)
 

@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .core import Catalog, compare_manifests, preflight
+from .contracts import generate_boundaries
 from .evidence import match_evidence, plan_fixtures
 from .incremental import plan_impact
 from .discovery import discover, symbol_index
@@ -39,6 +40,8 @@ def main(argv=None):
     p.add_argument("--stale-minutes", type=int, default=20)
     p = sub.add_parser("scope", help="select unclaimed IDs where inventory is complete")
     p.add_argument("plan"); p.add_argument("inventory")
+    p = sub.add_parser("boundaries", help="generate exact numeric contract projections")
+    p.add_argument("contract")
     p = sub.add_parser("evidence", help="find exact, read-only evidence candidates")
     p.add_argument("identity"); p.add_argument("records"); p.add_argument("--root", type=Path, required=True)
     p = sub.add_parser("fixtures", help="plan possible shared fixture startups")
@@ -56,6 +59,7 @@ def main(argv=None):
         elif a.command == "compare": result = compare_manifests(_read(a.first), _read(a.second))
         elif a.command == "preflight": result = preflight(a.root, _read(a.manifest), a.phase, _read(a.gate) if a.gate else None)
         elif a.command == "work": result = work_status(_read(a.events), a.now, a.stale_minutes)
+        elif a.command == "boundaries": result = generate_boundaries(_read(a.contract))
         elif a.command == "evidence": result = match_evidence(_read(a.identity), _read(a.records), a.root)
         elif a.command == "fixtures": result = plan_fixtures(_read(a.jobs))
         elif a.command == "impact": result = plan_impact(_read(a.before), _read(a.after), _read(a.jobs),
