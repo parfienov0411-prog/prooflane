@@ -1,0 +1,7 @@
+# Numeric boundary fixtures
+
+Run `python -m prooflane boundaries examples/numeric_contract.json`. The contract v1 schema declares integer or rational fields, optional inclusive/exclusive minimum and maximum, exclusions and a unit label. Values are exact strings such as `-3`, `1/2` or `0`. A zero denominator in a declaration is rejected; `1/0` appears as an intentionally invalid input case. Fractional input is invalid for integer fields. Empty domains are reported explicitly.
+
+Each case has a stable ID, an expected membership result, and an `input_sha`. The normalized contract has a `contract_sha`. `generate_boundaries` projects each field independently; it does not express joint constraints between fields. Its membership label is not an oracle for a mathematical function or an application response. Tests must supply an independent expected output and check each ID.
+
+`plan_boundary_fixtures(generated, identity_template)` connects the generated cases to the existing exact evidence fixture planner. The caller supplies complete source, dependency, suite, harness and environment hashes and pinned files. The helper sets a distinct scope ID and fixture hash for every input and plans fresh startups. It never groups different cases as though their inputs were identical. A project may add a separately demonstrated reset protocol to its own fixture jobs after proving isolation. No generated case suppresses execution or establishes independent acceptance.

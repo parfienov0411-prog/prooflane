@@ -22,6 +22,7 @@ Independent contributors (human or AI) often prepare changes against different v
 - **Work-cycle evidence:** interpret explicit START, HEARTBEAT and END events, reject malformed or future events, and label stale activity as unknown rather than idle.
 - **Scope selection:** select unclaimed work only where inventory is explicitly complete; exclude installed, active and held IDs.
 - **Exact evidence lookup:** match a complete declared input identity, rehash pinned input and artifact files, and expose stale, ambiguous, negative and failed review states. Shared fixture startups are only planning candidates under an exact reset declaration.
+- **Numeric contract fixtures:** generate deterministic integer and rational boundary/negative cases from explicit ranges, inclusivity, exclusions and units; keep each case's input fingerprint.
 
 ## Quick start
 
@@ -53,10 +54,13 @@ The published JSON Schemas live in [`schemas/`](schemas/). They help external to
 | `scope plan.json inventory.json` | Group-to-ID map and complete inventory | Eligible, installed, active, held and unknown IDs |
 | `evidence identity.json records.json --root checkout` | Exact identity and evidence records | Read-only reuse candidate or reason it is invalid |
 | `fixtures jobs.json` | Per-ID fixture jobs and reset declarations | Possible shared startup groups |
+| `boundaries contract.json` | Explicit numeric field contracts | Valid and invalid boundary cases with exact fingerprints |
 
 Prefix each command with `python -m prooflane`.
 
 See [exact evidence reuse](docs/evidence-reuse.md) for the contract and a runnable synthetic example. A matching record never suppresses a test or authenticates a reviewer.
+
+See [numeric boundary fixtures](docs/numeric-contracts.md) for exact arithmetic, fixture planning and the limits of projected cases.
 
 ### Component catalog (schema 1)
 
