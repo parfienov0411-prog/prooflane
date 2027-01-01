@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/parfienov0411-prog/prooflane/blob/main/schemas/evidence-identity-v1.schema.json",
+  "title": "Prooflane exact evidence identity v1",
+  "type": "object",
+  "required": ["schema_version", "source_sha", "manifest_sha", "dependency_sha", "suite_sha", "harness_sha", "fixture_sha", "environment_sha", "scope_ids", "input_pins"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "source_sha": {"$ref": "#/$defs/sha"}, "manifest_sha": {"$ref": "#/$defs/sha"},
+    "dependency_sha": {"$ref": "#/$defs/sha"}, "suite_sha": {"$ref": "#/$defs/sha"},
+    "harness_sha": {"$ref": "#/$defs/sha"}, "fixture_sha": {"$ref": "#/$defs/sha"},
+    "environment_sha": {"$ref": "#/$defs/sha"},
+    "scope_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+    "input_pins": {"type": "object", "minProperties": 1, "propertyNames": {"$ref": "#/$defs/path"}, "additionalProperties": {"$ref": "#/$defs/sha"}}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/+-]{0,159}$"},
+    "sha": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "path": {"type": "string", "minLength": 1, "maxLength": 500, "pattern": "^[A-Za-z0-9_.-]+(/[A-Za-z0-9_.-]+)*$"}
+  }
+}

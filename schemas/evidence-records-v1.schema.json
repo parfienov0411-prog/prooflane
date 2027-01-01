@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/parfienov0411-prog/prooflane/blob/main/schemas/evidence-records-v1.schema.json",
+  "title": "Prooflane exact evidence records v1",
+  "type": "array",
+  "items": {"type": "object", "required": ["schema_version", "id", "identity", "verdict", "review", "artifacts"],
+    "properties": {
+      "schema_version": {"const": 1},
+      "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/+-]{0,159}$"},
+      "identity": {"$ref": "evidence-identity-v1.schema.json"},
+      "verdict": {"enum": ["PASS", "HOLD", "BLOCK", "FAIL"]},
+      "review": {"type": "object", "required": ["reviewer", "verdict"], "properties": {
+        "reviewer": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/+-]{0,159}$"},
+        "verdict": {"enum": ["PASS", "HOLD", "BLOCK", "FAIL", "UNKNOWN"]}}, "additionalProperties": false},
+      "artifacts": {"type": "object", "minProperties": 1,
+        "propertyNames": {"type": "string", "minLength": 1, "maxLength": 500, "pattern": "^[A-Za-z0-9_.-]+(/[A-Za-z0-9_.-]+)*$"},
+        "additionalProperties": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}
+    }, "additionalProperties": false}
+}
