@@ -1,0 +1,17 @@
+{
+  "author": "builder-a",
+  "dependencies": {
+    "core.txt": "8baa1eddb90744943086a626b2fc02697116cb3d88c0fe7fc13093f2714b5a35"
+  },
+  "files": {
+    "renderer.txt": {
+      "after": "3ddd78d44732aa83385907e31b9856c9e6305bbb9537f9a320f4bc84482805f5",
+      "before": "8d5857999e0e142920d451381bfe706d1ea87725dc0b422176527ac9c7bd7905"
+    }
+  },
+  "ids": [
+    "page-1"
+  ],
+  "schema_version": 1,
+  "task_id": "release-a"
+}

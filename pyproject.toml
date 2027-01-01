@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "prooflane-toolkit"
-version = "0.1.0"
+version = "0.2.0"
 description = "Read-only component planning, exact release preflight and work-cycle evidence"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -13,6 +13,8 @@ dependencies = []
 
 [project.scripts]
 prooflane = "prooflane.__main__:main"
+prooflane-math = "prooflane.math.__main__:main"
+prooflane-lesson = "prooflane.lesson_cli:main"
 
 [tool.setuptools.packages.find]
 include = ["prooflane*"]

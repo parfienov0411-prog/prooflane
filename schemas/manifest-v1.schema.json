@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/parfienov0411-prog/prooflane/blob/main/schemas/manifest-v1.schema.json",
+  "title": "Prooflane release manifest v1",
+  "type": "object",
+  "required": ["schema_version", "task_id", "author", "files"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "task_id": {"$ref": "#/$defs/id"},
+    "author": {"$ref": "#/$defs/id"},
+    "ids": {"type": "array", "items": {"$ref": "#/$defs/id"}, "uniqueItems": true},
+    "files": {"type": "object", "minProperties": 1, "propertyNames": {"$ref": "#/$defs/path"}, "additionalProperties": {"type": "object", "required": ["before", "after"], "properties": {"before": {"$ref": "#/$defs/nullable_sha"}, "after": {"$ref": "#/$defs/nullable_sha"}}, "additionalProperties": false}},
+    "dependencies": {"type": "object", "propertyNames": {"$ref": "#/$defs/path"}, "additionalProperties": {"$ref": "#/$defs/sha"}}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/+-]{0,159}$"},
+    "sha": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "nullable_sha": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/sha"}]},
+    "path": {"type": "string", "minLength": 1, "maxLength": 500, "pattern": "^[A-Za-z0-9_.-]+(/[A-Za-z0-9_.-]+)*$"}
+  }
+}

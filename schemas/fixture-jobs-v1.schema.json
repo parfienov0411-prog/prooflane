@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/parfienov0411-prog/prooflane/blob/main/schemas/fixture-jobs-v1.schema.json",
+  "title": "Prooflane fixture startup jobs v1",
+  "type": "array",
+  "items": {"type": "object", "required": ["id", "identity"], "properties": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/+-]{0,159}$"},
+    "identity": {"$ref": "evidence-identity-v1.schema.json"},
+    "reset": {"type": "object", "required": ["protocol_sha", "declared"], "properties": {
+      "protocol_sha": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+      "declared": {"const": true}}, "additionalProperties": false}
+  }, "additionalProperties": false}
+}
