@@ -10,6 +10,11 @@
       "id": {"$ref": "#/$defs/id"},
       "depends_on": {"type": "array", "items": {"$ref": "#/$defs/id"}, "uniqueItems": true},
       "pins": {"type": "object", "propertyNames": {"$ref": "#/$defs/path"}, "additionalProperties": {"$ref": "#/$defs/sha"}}
+      ,"version": {"type": "string", "minLength": 1},
+      "interface": {"type": "string", "minLength": 1},
+      "capabilities": {"type": "array", "items": {"$ref": "#/$defs/id"}, "uniqueItems": true},
+      "supported_inputs": {"type": "array", "items": {"$ref": "#/$defs/id"}, "uniqueItems": true},
+      "tests": {"type": "array", "items": {"$ref": "#/$defs/path"}, "uniqueItems": true}
     }, "additionalProperties": false}},
     "recipes": {"type": "object", "propertyNames": {"$ref": "#/$defs/id"}, "additionalProperties": {"type": "array", "items": {"$ref": "#/$defs/id"}, "uniqueItems": true}}
   },

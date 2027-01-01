@@ -8,6 +8,7 @@ from pathlib import Path
 from .core import Catalog, compare_manifests, preflight
 from .evidence import match_evidence, plan_fixtures
 from .incremental import plan_impact
+from .discovery import discover, symbol_index
 from .work import select_scope, work_status
 
 
@@ -45,6 +46,10 @@ def main(argv=None):
     p = sub.add_parser("impact", help="plan exact reverse-dependency invalidation")
     p.add_argument("before"); p.add_argument("after"); p.add_argument("jobs")
     p.add_argument("--changed-paths"); p.add_argument("--root", type=Path)
+    p = sub.add_parser("discover", help="look up declared capabilities and exact dependencies")
+    p.add_argument("catalog"); p.add_argument("query"); p.add_argument("--root", type=Path)
+    p = sub.add_parser("symbols", help="index selected local Python declarations")
+    p.add_argument("paths"); p.add_argument("--root", type=Path, required=True)
     a = parser.parse_args(argv)
     try:
         if a.command == "compile": result = Catalog(_read(a.catalog)).compile(_read(a.jobs), a.root)
@@ -55,6 +60,8 @@ def main(argv=None):
         elif a.command == "fixtures": result = plan_fixtures(_read(a.jobs))
         elif a.command == "impact": result = plan_impact(_read(a.before), _read(a.after), _read(a.jobs),
                                                            _read(a.changed_paths) if a.changed_paths else None, a.root)
+        elif a.command == "discover": result = discover(_read(a.catalog), _read(a.query), a.root)
+        elif a.command == "symbols": result = symbol_index(a.root, _read(a.paths))
         else: result = select_scope(_read(a.plan), _read(a.inventory))
         print(json.dumps(result, indent=2, ensure_ascii=True))
         if a.command == "preflight" and (not result["bytes_match"] or (a.gate and not result["declared_gate_matches"])):
