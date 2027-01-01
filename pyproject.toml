@@ -13,6 +13,7 @@ dependencies = []
 
 [project.scripts]
 prooflane = "prooflane.__main__:main"
+prooflane-math = "prooflane.math.__main__:main"
 
 [tool.setuptools.packages.find]
 include = ["prooflane*"]
